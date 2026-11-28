@@ -1,0 +1,106 @@
+{
+  "_jak_edytowac": [
+    "Wszystko, czego NIE ma w sekcji 'work', liczy się jako opierdalanie.",
+    "apps: fragment nazwy aplikacji (bez wielkości liter) albo bundle ID (np. com.jetbrains.intellij - dopasowanie od początku).",
+    "domains: domena łapie też subdomeny (github.com łapie gist.github.com).",
+    "local_files: wzorce dla kart Chrome z adresem file://... (gwiazdka = dowolny ciąg znaków).",
+    "documents_in_apps: pliki otwarte w aplikacjach (np. PDF w Podglądzie).",
+    "Zmiany działają wstecz - tracker zapisuje surowe dane, a klasyfikacja dzieje się w report.py."
+  ],
+
+  "work": {
+    "apps": [
+      "IntelliJ IDEA", "com.jetbrains.intellij",
+      "Claude", "com.anthropic.claudefordesktop",
+      "Terminal", "com.apple.Terminal",
+      "Notes", "Notatki", "com.apple.Notes",
+      "Discord", "com.hnc.Discord",
+      "ChatGPT", "com.openai.chat",
+      "Canva", "com.canva.CanvaDesktop",
+      "Visual Studio Code", "com.microsoft.VSCode",
+      "Microsoft Teams", "com.microsoft.teams",
+      "Cursor",
+      "Microsoft Excel", "com.microsoft.Excel",
+      "Notion", "notion.id"
+    ],
+    "domains": ["claude.ai", "github.com", "discord.com", "gemini.google.com", "chatgpt.com", "chat.openai.com", "canva.com", "teams.microsoft.com", "teams.live.com"],
+    "local_files": ["*.html", "*.htm", "*.pdf"],
+    "local_files_exclude": ["*/.worktracker/*"],
+    "documents_in_apps": [
+      {"app": "Preview", "also": ["Podgląd", "com.apple.Preview"], "files": ["*.pdf"]}
+    ]
+  },
+
+  "_korki": "Korki = wyłącznie czas trwającego połączenia w Google Meet (Chrome ma aktywną rozmowę i otwartą kartę spotkania). W tym czasie nic innego się nie liczy. false = wyłączone.",
+  "korki": {"meet_call": true},
+
+  "_browser_labels": "Które strony pokazywać w raportach z nazwy. Wszystkie inne strony (także pracowe) są podpisane jako browser_other_label. Usuń całe browser_labels, żeby widzieć każdą domenę.",
+  "browser_labels": {
+    "facebook.com": "Facebook",
+    "messenger.com": "Messenger",
+    "youtube.com": "YouTube", "youtu.be": "YouTube",
+    "instagram.com": "Instagram",
+    "x.com": "X", "twitter.com": "X",
+    "gemini.google.com": "Gemini",
+    "chatgpt.com": "ChatGPT", "chat.openai.com": "ChatGPT",
+    "meet.google.com": "Google Meet",
+    "canva.com": "Canva"
+  },
+  "browser_other_label": "Chrome",
+
+  "_reading": "Materiały do czytania: gdy któryś jest na wierzchu na dowolnym monitorze, próg bezczynności wynosi idle_seconds_reading zamiast idle_seconds.",
+  "reading": {
+    "apps": ["Preview", "Podgląd", "com.apple.Preview"],
+    "domains": ["github.com"],
+    "local_files": ["*.html", "*.htm", "*.pdf"]
+  },
+
+  "_neutral_apps": "Fokus na nich niczego nie przesądza: decyduje okno na wierzchu na monitorze z kursorem (reguła 3).",
+  "neutral_apps": [
+    "Finder", "com.apple.finder", "Dock", "com.apple.dock",
+    "Spotlight", "com.apple.Spotlight", "Control Center", "Centrum sterowania",
+    "com.apple.controlcenter", "Notification Center", "Centrum powiadomień",
+    "com.apple.notificationcenterui", "WindowManager", "com.apple.WindowManager"
+  ],
+  "_neutral_is_work": "true = Finder/pulpit liczy się jako praca, chyba że obok leci wideo albo scrollujesz rozpraszacz. false = decyduje okno pod kursorem, a bez niego opierdalanie.",
+  "neutral_is_work": true,
+
+  "idle_seconds": 120,
+  "idle_seconds_reading": 300,
+  "_idle_retroactive": "true = po przekroczeniu progu CAŁY okres od ostatniego ruchu myszą/klawiszem liczy się jako 'poza komputerem'.",
+  "idle_retroactive": true,
+
+  "day_start_hour": 4,
+  "focus_block_min_minutes": 25,
+  "_streak_min_work_minutes": "Statystyki z całej historii: od ilu minut pracy dzień liczy się do serii.",
+  "streak_min_work_minutes": 60,
+  "_blip_seconds": "Krótsze wtrącenie nie przerywa bloku pracy i nie liczy się jako wejście w opierdalanie (jego czas liczy się normalnie).",
+  "blip_seconds": 15,
+  "_min_window_fraction": "Okno musi zajmować co najmniej tyle ekranu, żeby uznać je za 'na wierzchu' monitora.",
+  "min_window_fraction": 0.15,
+  "_scroll_seconds": "Scrollowanie nie-pracowego okna pod kursorem w ciągu tylu sekund, bez naciśnięcia klawisza, liczy się jako opierdalanie (nawet bez kliknięcia w to okno).",
+  "scroll_seconds": 10,
+
+  "_nudge": "Powiadomienie, gdy opierdalanie trwa bez przerwy tyle minut; potem przypomina co nudge_repeat_minutes. 0 = wyłączone.",
+  "nudge_after_minutes": 0,
+  "nudge_repeat_minutes": 5,
+  "_nudge_style": "popup = duże okno na środku ekranu, notification = zwykły dymek w rogu.",
+  "nudge_style": "popup",
+  "_nudge_skip_when_discord_open": "Gdy aplikacja Discord jest włączona, okno z przypomnieniem się nie pokazuje (raport liczy normalnie).",
+  "nudge_skip_when_discord_open": false,
+  "nudge_popup_text": "Wracasz do roboty?",
+  "_nudge_popup_image": "Obrazek w tle okna: sama nazwa = plik w folderze worktrackera, albo pełna ścieżka np. ~/Pictures/x.jpg (pusta = ciemne tło).",
+  "nudge_popup_image": "",
+  "nudge_popup_seconds": 60,
+  "_nudge_snooze_minutes": "Po kliknięciu 'Idę się opierdalać' okno wraca dopiero po tylu minutach (jeśli dalej się opierdalasz).",
+  "nudge_snooze_minutes": 8,
+  "_nudge_snooze_text": "Okno, które wyskakuje po kliknięciu 'Idę się opierdalać' (tekst, obrazek, ile sekund wisi).",
+  "nudge_snooze_text": "Dobra, ale za chwilę wracasz.",
+  "nudge_snooze_image": "",
+  "nudge_snooze_popup_seconds": 6,
+  "_morning_report": "Przy pierwszej aktywności nowego dnia otwiera raport z poprzedniego dnia (z danymi) i pokazuje podsumowanie w powiadomieniu.",
+  "morning_report": true,
+  "_mirror": "Tracker co mirror_minutes dopisuje nowe próbki do kopii bazy w mirror_dir (wzgledem folderu worktrackera albo pelna sciezka). Pusta wartosc wylacza kopie.",
+  "mirror_dir": "dane-live",
+  "mirror_minutes": 1
+}

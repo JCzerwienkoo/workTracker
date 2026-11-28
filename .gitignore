@@ -1,0 +1,30 @@
+# Twoje ustawienia - każdy ma własne (tworzy je install.sh z rules.example.json)
+rules.json
+
+# Dane i kopie bazy (prawdziwe dane są w ~/.worktracker, ale na wszelki wypadek)
+dane/
+dane-live/
+*.db
+*.db-wal
+*.db-shm
+*.db.days-cache.json
+*.log
+*.lock
+state.json
+nudge_snooze.json
+reports/
+
+# Własne obrazki do przypomnień
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.gif
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
